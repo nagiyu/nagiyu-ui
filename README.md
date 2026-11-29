@@ -1,51 +1,50 @@
-<!-- nagiyu-package-template から作った、npm パッケージのリポジトリの README の雛形。リポジトリ名と説明を書き換えて使う -->
+# nagiyu-ui
 
-# リポジトリ名
-
-<!-- このパッケージが何かを書く。npmjs.com のパッケージのページにもこの README が出る -->
+`@nagiyu/ui` は、nagiyu のサービスが共通で使う、Next.js と MUI の UI コンポーネント・デザイントークン・レイアウトのパッケージ。
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
 
-## 作った直後にやること
+## 入口
 
-<!-- やり終えたら、この節は消す -->
+| specifier | 中身 |
+|---|---|
+| `@nagiyu/ui` | 部品 (`Button`・`TextField` など)、`Header`・`Footer`、エラー・読み込み・利用規約などの画面、auth への URL を作る関数 |
+| `@nagiyu/ui/service-layout` | サービスのページ全体の枠 `ServiceLayout` |
+| `@nagiyu/ui/session-provider` | `next-auth` に依存する `SessionHeader` と `SessionProviderWrapper` |
+| `@nagiyu/ui/tokens` | デザイントークンの TypeScript の値 |
+| `@nagiyu/ui/tokens.css`・`@nagiyu/ui/base.css` | デザイントークンの CSS 変数と、全サービスに当てる基本の CSS |
+| `@nagiyu/ui/eslint` | MUI の共通ラップ済みコンポーネントの直接 import を禁止する ESLint の設定 |
 
-### テンプレートから作るとき
+`@nagiyu/ui/service-layout` の ESM は JSX を変換しない形で配るので、Next.js のようなバンドラーを通して使う。各部品の使い方と振る舞いは [`docs/`](./docs/) にある。
 
-- 「Include all branches」はオフのままにする。オンにすると、ブランチどうしの履歴がつながらず、`develop` から `master` への PR を作れなくなる
-- 作ったら、`develop` から `master` を切る
+## MUI の制限の使い方
 
-### GitHub の設定
+使う側の `eslint.config.mjs` で、`@nagiyu/ui/eslint` を読み、ほかの設定の後ろに spread で並べる。
 
-- Settings → General
-  - Default branch を `develop` にする
-  - Pull Requests → Automatically delete head branches を ON にする
-- Settings → Rules → Rulesets で、ブランチの保護を設定する
+```js
+import base from '@nagiyu/eslint-config/base';
+import next from '@nagiyu/eslint-config-next';
+import ui from '@nagiyu/ui/eslint';
 
-### ファイル
+export default [...base, ...next, ...ui];
+```
 
-- `package.json` を書き換える
-  - `name` を `@nagiyu/<パッケージ名>` にする
-  - `description` を書く
-  - `repository.url` を、このリポジトリの URL と完全に一致させる。Trusted Publisher と provenance の照合に使われるので、食い違うと publish が失敗する
-  - `files` に、配るファイルを足す
-  - 書き換えたら `npm install` を実行して、`package-lock.json` を合わせる
-- `README.md` の、リポジトリ名と説明を書き換える
-- `CLAUDE.md` の「このリポジトリ固有のこと」を埋める
-- `CODEOWNERS` を見直す
-- 必要に応じて、`.github/pull_request_template.md` にそのリポジトリ向けの項目を足す
+このリポジトリ自身の lint にはこの制限をかけない。部品の実装で MUI を直接使うため。
 
-### npmjs.com の設定
+## 開発
 
-publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `npm-publish.yml` を呼んで行う。ふだんはトークンを使わず、trusted publishing (OIDC) で出す。まだ無いパッケージには Trusted Publisher を登録できないので、初回だけトークンで出す。
+```sh
+npm ci
+npm run build              # dist/src (ESM と型) と dist/cjs (CommonJS) を作る
+npm run test:coverage      # カバレッジがしきい値 (jest.config.ts) を下回ると失敗する
+npm run lint
+npm run format:check
+npm run storybook          # Storybook を起動する
+npm run build-storybook    # Storybook をビルドする
+npm run check:package      # pack した tarball を、使う側と同じ形で読めるかを確かめる
+```
 
-1. 初回の publish だけ、npmjs.com で publish できる一時的なトークン (granular access token。期限は短くする) を作ってリポジトリの secret `NPM_TOKEN` に置き、`master` に入れて CI で出す。`publish.yml` は書き換えなくてよい (secret があればトークンで、無ければ OIDC で出る)
-2. npmjs.com のパッケージの Settings → Trusted Publisher に、GitHub Actions として次を登録する
-   - Organization or user: `nagiyu`
-   - Repository: このリポジトリの名前
-   - Workflow filename: `publish.yml` (登録に使うので、ファイル名を変えない)
-   - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
-3. トークンを npmjs.com で消し、リポジトリの secret `NPM_TOKEN` も消す
+PR では `.github/workflows/check.yml` が同じ検査を流す。
 
 ## ブランチとリリース
 
