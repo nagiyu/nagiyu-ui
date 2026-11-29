@@ -1,6 +1,6 @@
 {
   "name": "@nagiyu/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "nagiyu のサービスが共通で使う、Next.js と MUI の UI コンポーネント・デザイントークン・レイアウト",
   "license": "MIT OR Apache-2.0",
   "repository": {
