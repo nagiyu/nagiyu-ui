@@ -107,8 +107,14 @@ import { parser } from 'typescript-eslint';
 
 export default [{ files: ['**/*.ts'], languageOptions: { parser } }, ...ui];
 MJS
-if npx --no-install eslint lint-target/restricted.ts >/dev/null 2>&1; then
+# 落ちたことだけでなく、no-restricted-imports で落ちたことを見る。設定の読み込みの失敗などで落ちても、気づけるように
+if lint_output=$(npx --no-install eslint lint-target/restricted.ts 2>&1); then
   echo "Button の直接 import が lint を通ってしまった" >&2
+  exit 1
+fi
+if ! grep -q 'no-restricted-imports' <<<"$lint_output"; then
+  echo "lint が no-restricted-imports 以外の理由で落ちた" >&2
+  echo "$lint_output" >&2
   exit 1
 fi
 npx --no-install eslint lint-target/allowed.ts
