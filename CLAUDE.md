@@ -7,4 +7,5 @@
 
 ## このリポジトリ固有のこと
 
-<!-- このリポジトリ固有のことを書く。運用ルールは nagiyu-platform に置き、ここには書かない -->
+- `@nagiyu/ui` を出す。中身は nagiyu-platform の `libs/ui` から移したもので、0.2.0 までは nagiyu-platform から publish していた
+- `docs/` の文書は frontmatter の `sources` に出典を持つが、nagiyu-platform のような `sources_hash` の検査はない。`sources` に含まれるコードを変えたら、文書の本文が今のコードと合っているかを自分で確かめる
