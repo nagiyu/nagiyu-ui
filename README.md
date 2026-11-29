@@ -46,27 +46,6 @@ npm run check:package      # pack した tarball を、使う側と同じ形で�
 
 PR では `.github/workflows/check.yml` が同じ検査を流す。
 
-## 作った直後にやること
-
-<!-- やり終えたら、この節は消す -->
-
-### GitHub の設定
-
-- Settings → General
-  - Default branch を `develop` にする
-  - Pull Requests → Automatically delete head branches を ON にする
-- Settings → Rules → Rulesets で、ブランチの保護を設定する
-
-### npmjs.com の設定
-
-`@nagiyu/ui` は公開済みのパッケージなので、トークンは使わない。publish は `.github/workflows/publish.yml` から nagiyu/nagiyu-workflows の `npm-publish.yml` を呼んで行い、trusted publishing (OIDC) で出す。
-
-- npmjs.com のパッケージの Settings → Trusted Publisher に、GitHub Actions として次を追加で登録する (nagiyu-platform のものは残す)
-  - Organization or user: `nagiyu`
-  - Repository: `nagiyu-ui`
-  - Workflow filename: `publish.yml` (登録に使うので、ファイル名を変えない)
-  - allowed actions に `npm publish` を付ける。付けないと publish が 403 になる
-
 ## ブランチとリリース
 
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
