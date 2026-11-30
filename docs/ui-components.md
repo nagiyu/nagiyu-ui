@@ -1,6 +1,7 @@
 ---
 sources:
   - eslint.config.no-restricted-mui.mjs
+sources_hash: 478de1c17a475feb613961592d5c48803b745b1472c681983ac8d07a6ed012d7
 ---
 
 # 共通 UI コンポーネントの規約

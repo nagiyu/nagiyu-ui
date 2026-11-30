@@ -2,6 +2,7 @@
 sources:
   - src/components/layout/Header.tsx
   - src/utils/navigation.ts
+sources_hash: e1f6c66093bdccf7d8102012fc655bbbf54a2a83b5b6a5b011bfce4b32b7c425
 ---
 
 # Header

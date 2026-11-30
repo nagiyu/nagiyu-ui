@@ -2,6 +2,7 @@
 sources:
   - src/components/Checkbox/Checkbox.tsx
   - src/components/Checkbox/Checkbox.module.css
+sources_hash: c0726f14f78c19e8b490a3d20a51253c08c02235932fc17d224145da5f82ffbf
 ---
 
 # Checkbox

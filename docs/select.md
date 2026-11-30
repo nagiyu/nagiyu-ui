@@ -2,6 +2,7 @@
 sources:
   - src/components/Select/Select.tsx
   - src/components/Select/Select.module.css
+sources_hash: b3b13d054103398cfb71a55b50d4d305982abef397a85ffacd5250e35633bf7d
 ---
 
 # Select

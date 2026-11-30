@@ -5,6 +5,7 @@ sources:
   - infra/lib/storybook-stack.ts
   - infra/lib/github-actions-stack.ts
   - .github/workflows/deploy-storybook.yml
+sources_hash: 3c783841c031d9cc807070208d49dd5f991d95fa02efe13afe0b088616bc8034
 ---
 
 # Storybook の配信
@@ -44,6 +45,7 @@ sources:
 - OIDC プロバイダー `token.actions.githubusercontent.com` は、nagiyu-platform が dev のアカウントに作ったものを ARN で参照する。このスタックは作らない。
 - 権限は、CDK の bootstrap のロール (`cdk-hnb659fds-*`) への `sts:AssumeRole` だけ。デプロイそのものは、そのロールが持つ権限で行われる。
 - セッションは最長 4 時間。ロールの ARN はスタックの出力にある。
+- タグは `Application=nagiyu`、`Service=ui-github-actions`、`Environment=dev`、`ManagedBy=CDK`。
 - prod のロールは作らない。Storybook を dev にしか置かないため。
 
 ## デプロイ
