@@ -34,7 +34,8 @@ describe('GitHubActionsStack', () => {
             Condition: {
               StringEquals: {
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': 'repo:nagiyu/nagiyu-ui:environment:dev',
+                'token.actions.githubusercontent.com:sub':
+                  'repo:nagiyu@153594832/nagiyu-ui@1476606890:environment:dev',
               },
             },
           }),
@@ -53,7 +54,8 @@ describe('GitHubActionsStack', () => {
             Condition: {
               StringEquals: {
                 'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': 'repo:nagiyu/nagiyu-ui:pull_request',
+                'token.actions.githubusercontent.com:sub':
+                  'repo:nagiyu@153594832/nagiyu-ui@1476606890:pull_request',
               },
             },
           }),
