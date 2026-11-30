@@ -40,7 +40,7 @@ sources:
 | `nagiyu-ui-github-actions-dev` | GitHub の Environment `dev` を使うジョブ |
 | `nagiyu-ui-github-actions-pr` | `pull_request` のジョブ |
 
-- 信頼の条件は、OIDC トークンの `aud` が `sts.amazonaws.com`、`sub` が `repo:nagiyu/nagiyu-ui:environment:dev` (dev ロール) または `repo:nagiyu/nagiyu-ui:pull_request` (pr ロール) との完全一致。
+- 信頼の条件は、OIDC トークンの `aud` が `sts.amazonaws.com`、`sub` が `repo:nagiyu@153594832/nagiyu-ui@1476606890:environment:dev` (dev ロール) または `repo:nagiyu@153594832/nagiyu-ui@1476606890:pull_request` (pr ロール) との完全一致。GitHub がこのリポジトリに出すトークンの `sub` は、オーナーとリポジトリの後ろに ID (`@153594832`、`@1476606890`) が付く形のため、条件にも ID を入れる。
 - OIDC プロバイダー `token.actions.githubusercontent.com` は、nagiyu-platform が dev のアカウントに作ったものを ARN で参照する。このスタックは作らない。
 - 権限は、CDK の bootstrap のロール (`cdk-hnb659fds-*`) への `sts:AssumeRole` だけ。デプロイそのものは、そのロールが持つ権限で行われる。
 - セッションは最長 4 時間。ロールの ARN はスタックの出力にある。

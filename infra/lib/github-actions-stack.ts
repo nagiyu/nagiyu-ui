@@ -30,6 +30,9 @@ export class GitHubActionsStack extends cdk.Stack {
 
     this.roles = new GitHubActionsRoles(this, 'GitHubActionsRoles', {
       repository: 'nagiyu/nagiyu-ui',
+      // GitHub が出す OIDC トークンの sub に、オーナーとリポジトリの ID が入るため
+      ownerId: 153594832,
+      repositoryId: 1476606890,
       environment,
       policyStatements: [createCdkBootstrapAssumeRoleStatement()],
     });
