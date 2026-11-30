@@ -1,0 +1,39 @@
+{
+  "name": "@nagiyu/ui-infra",
+  "version": "0.0.0",
+  "private": true,
+  "description": "@nagiyu/ui の Storybook の配信 (S3 + CloudFront) と、GitHub Actions 用のロールを置く AWS CDK アプリ",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint 'bin/**/*.ts' 'lib/**/*.ts' 'tests/**/*.ts'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy"
+  },
+  "dependencies": {
+    "@nagiyu/infra-common": "^0.2.0",
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "@nagiyu/eslint-config": "^0.1.1",
+    "@nagiyu/tsconfig": "^0.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "aws-cdk": "^2.1148.1",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}
