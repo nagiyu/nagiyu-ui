@@ -1,0 +1,63 @@
+name: deploy-storybook
+
+# develop に入った Storybook と infra の変更を、dev の AWS (storybook.dev.nagiyu.com) へ出す。
+# 手で起動するときは、差分を見るだけ (diff) か、デプロイまで行う (deploy) かを選ぶ。
+# このファイル自体の変更では走らせない。ワークフローを足した・直しただけでデプロイが走らないよう、
+# 初回や直した後は、手で diff を見てから deploy する
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'src/**'
+      - '.storybook/**'
+      - 'infra/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'diff: 差分を見るだけ / deploy: デプロイまで行う'
+        required: true
+        type: choice
+        default: diff
+        options:
+          - diff
+          - deploy
+
+permissions:
+  contents: read
+  # GitHub の OIDC で AWS のロールを引き受けるため
+  id-token: write
+
+# 同じ dev のスタックを同時に更新しない。CDK のデプロイを途中で止めるとスタックが更新中のまま残るので、
+# 実行中の run は完走させ、待機中は最新の run だけを残す
+concurrency:
+  group: ${{ github.workflow }}-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # ロール nagiyu-ui-github-actions-dev は、Environment dev のジョブだけが引き受けられる
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # BucketDeployment が storybook-static を asset として読むため、先にビルドする
+      - run: npm ci
+      - run: npm run build-storybook
+      - run: npm ci
+        working-directory: infra
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      # デプロイの前に、何が変わるかをログに残す
+      - run: npm run diff -- --all
+        working-directory: infra
+      - if: github.event_name == 'push' || inputs.mode == 'deploy'
+        run: npm run deploy -- --all --require-approval never
+        working-directory: infra

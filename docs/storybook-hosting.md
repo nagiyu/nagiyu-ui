@@ -4,6 +4,7 @@ sources:
   - infra/lib/app.ts
   - infra/lib/storybook-stack.ts
   - infra/lib/github-actions-stack.ts
+  - .github/workflows/deploy-storybook.yml
 ---
 
 # Storybook の配信
@@ -45,6 +46,19 @@ sources:
 - セッションは最長 4 時間。ロールの ARN はスタックの出力にある。
 - prod のロールは作らない。Storybook を dev にしか置かないため。
 
+## デプロイ
+
+`.github/workflows/deploy-storybook.yml` が、Environment `dev` のジョブでロール `nagiyu-ui-github-actions-dev` を引き受け、2 つのスタックを `cdk deploy --all` で更新する。ロールの ARN は、Environment `dev` の変数 `AWS_ROLE_ARN` から読む。
+
+| きっかけ | 動き |
+|---|---|
+| develop への push (`src/**`・`.storybook/**`・`infra/**`・`package.json`・`package-lock.json`・`.nvmrc` の変更) | 差分をログに出してからデプロイする |
+| 手動の起動 (`mode: diff`) | 差分をログに出すだけ |
+| 手動の起動 (`mode: deploy`) | 差分をログに出してからデプロイする |
+
+- ワークフローのファイル自体の変更では走らない。
+- 同じ時刻に 2 つの run が dev のスタックを更新しないよう、直列にする。実行中の run は止めない。
+
 ## 理由
 
 - X-Frame-Options は `DENY` ではなく `SAMEORIGIN` にする。Storybook はストーリーを同じオリジンの iframe (`iframe.html`) で描くため、`DENY` では表示できない。
@@ -54,3 +68,4 @@ sources:
 - ロールのスタックにはアセットも Lambda も持たせない。最初の 1 回は、ロールができるまで CI が AWS に入れず、合成したテンプレートを人が CloudFormation の画面から上げて作るため。2 回目以降は、できたロールで CI が同じスタックを更新する。
 - ロールのスタックも `us-east-1` に置く。画面でスタックを作るときに、Storybook のスタックと同じリージョンで済ませるため。
 - ロールの権限を bootstrap のロールの引き受けだけに絞るのは、`cdk deploy` が bootstrap のロールを経由して動くため。
+- ワークフローのファイルの変更でデプロイを走らせない。ワークフローを足した・直した直後は、手動の `diff` で差分を確かめてからデプロイするため。
