@@ -1,7 +1,8 @@
 name: check
 
 # master に入る前に、ビルド・テスト・lint・整形・Storybook のビルドと、pack した tarball を使う側から読めるかを確かめる。
-# files や exports、ビルドを書き損じたまま publish すると、版を 1 つ無駄にするため
+# files や exports、ビルドを書き損じたまま publish すると、版を 1 つ無駄にするため。
+# infra/ は別の npm プロジェクトなので、ジョブを分けて、テスト・lint・整形・ビルドと CDK のテンプレートが合成できるかを確かめる
 on:
   pull_request:
     branches: [develop, master]
@@ -30,3 +31,28 @@ jobs:
       - run: npm run format:check
       - run: npm run build-storybook
       - run: npm run check:package
+
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # cdk synth の BucketDeployment が、Storybook のビルド出力 (storybook-static) を asset として読むため、先にビルドする
+      - run: npm ci
+      - run: npm run build-storybook
+      - run: npm ci
+        working-directory: infra
+      - run: npm run lint
+        working-directory: infra
+      - run: npm run format:check
+        working-directory: infra
+      - run: npm run build
+        working-directory: infra
+      # カバレッジのしきい値 (infra/jest.config.js) を下回ると、ここで落ちる
+      - run: npm run test:coverage
+        working-directory: infra
+      # AWS の認証なしで合成できる。SSM の値は CloudFormation のパラメータとして読み、合成時には引かない
+      - run: npm run synth -- --quiet
+        working-directory: infra

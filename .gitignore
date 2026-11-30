@@ -30,3 +30,6 @@ npm-debug.log*
 
 # npm pack
 *.tgz
+
+# CDK
+cdk.out/

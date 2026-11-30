@@ -1,0 +1,9 @@
+# 依存と出力
+node_modules/
+dist/
+coverage/
+cdk.out/
+package-lock.json
+
+# 文書は prettier にかけない
+*.md

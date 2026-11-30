@@ -46,6 +46,17 @@ npm run check:package      # pack した tarball を、使う側と同じ形で�
 
 PR では `.github/workflows/check.yml` が同じ検査を流す。
 
+## infra
+
+`infra/` は、AWS CDK のアプリ。ルートとは別の npm プロジェクトで、`@nagiyu/ui` の tarball には入らない。
+
+- `NagiyuUiStorybookDev`: Storybook を S3 と CloudFront で `storybook.dev.nagiyu.com` に配信する。`npm run build-storybook` の出力 (`storybook-static/`) を載せる
+- `NagiyuUiGitHubActionsDev`: このリポジトリの GitHub Actions が dev の AWS に入るための IAM ロール (`nagiyu-ui-github-actions-dev` と `nagiyu-ui-github-actions-pr`)
+
+詳しくは [`docs/storybook-hosting.md`](./docs/storybook-hosting.md) にある。
+
+ロールができるまで CI は AWS に入れない。最初の 1 回だけ、人がロールのスタックを画面から作る。`infra/` で `npm ci` と `npm run synth` をして、できた `cdk.out/NagiyuUiGitHubActionsDev.template.json` を CloudFormation の画面からアップロードする。スタック名は `NagiyuUiGitHubActionsDev` にする。ロール名を固定しているので、作るときに、名前付きの IAM リソースを作ることの承認 (`CAPABILITY_NAMED_IAM`) を求められる。
+
 ## ブランチとリリース
 
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
