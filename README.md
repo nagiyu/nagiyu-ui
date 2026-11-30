@@ -55,7 +55,7 @@ PR では `.github/workflows/check.yml` が同じ検査を流す。
 
 詳しくは [`docs/storybook-hosting.md`](./docs/storybook-hosting.md) にある。
 
-ロールができるまで CI は AWS に入れない。最初の 1 回だけ、人がロールのスタックを画面から作る。`infra/` で `npm ci` と `npm run synth` をして、できた `cdk.out/NagiyuUiGitHubActionsDev.template.json` を CloudFormation の画面からアップロードする。スタック名は `NagiyuUiGitHubActionsDev` にする。
+ロールができるまで CI は AWS に入れない。最初の 1 回だけ、人がロールのスタックを画面から作る。`infra/` で `npm ci` と `npm run synth` をして、できた `cdk.out/NagiyuUiGitHubActionsDev.template.json` を CloudFormation の画面からアップロードする。スタック名は `NagiyuUiGitHubActionsDev` にする。ロール名を固定しているので、作るときに、名前付きの IAM リソースを作ることの承認 (`CAPABILITY_NAMED_IAM`) を求められる。
 
 ## ブランチとリリース
 
