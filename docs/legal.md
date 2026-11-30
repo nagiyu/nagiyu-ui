@@ -9,6 +9,7 @@ sources:
   - src/data/termsOfServiceData.ts
   - src/data/privacyPolicyData.ts
   - src/types/legal.ts
+sources_hash: d80c6113618525601fdec24f79b16137517567a4e8552218c9c28eadb9b02f8c
 ---
 
 # 法務の文書

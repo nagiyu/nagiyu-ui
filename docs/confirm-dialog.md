@@ -1,6 +1,7 @@
 ---
 sources:
   - src/components/dialogs/ConfirmDialog.tsx
+sources_hash: 91448a05f8544d23b0f88b0e6109d06392f66730cca07defa5b0a0e92cea966f
 ---
 
 # ConfirmDialog
