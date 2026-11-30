@@ -55,8 +55,8 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-1
-      # デプロイの前に、何が変わるかをログに残す
-      - run: npm run diff -- --all
+      # デプロイの前に、何が変わるかをログに残す。cdk diff は指定しなくても全部のスタックを比べる (--all は受け付けない)
+      - run: npm run diff
         working-directory: infra
       - if: github.event_name == 'push' || inputs.mode == 'deploy'
         run: npm run deploy -- --all --require-approval never
