@@ -5,7 +5,7 @@ sources:
   - src/styles/theme.ts
   - src/styles/base.css
   - package.json
-sources_hash: ac78e2f438ed5a2db5e4f24af8f5e026f0af1cb48958bb10b2bdba9719c35313
+sources_hash: 464d89291739254166db61dc7492ee3de6fe5ebabb834fd99e3917caeff571c9
 ---
 
 # デザイントークン
