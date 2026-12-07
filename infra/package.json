@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@nagiyu/eslint-config": "^0.1.1",
-    "@nagiyu/toolchain": "^0.1.0",
+    "@nagiyu/toolchain": "^0.2.0",
     "@nagiyu/tsconfig": "^0.1.1",
     "aws-cdk": "^2.1148.1"
   },
