@@ -2,7 +2,8 @@ name: check
 
 # master に入る前に、ビルド・テスト・lint・整形・Storybook のビルドと、pack した tarball を使う側から読めるかを確かめる。
 # files や exports、ビルドを書き損じたまま publish すると、版を 1 つ無駄にするため。
-# infra/ は別の npm プロジェクトなので、ジョブを分けて、テスト・lint・整形・ビルドと CDK のテンプレートが合成できるかを確かめる
+# infra/ は別の npm プロジェクトなので、ジョブを分けて、テスト・lint・整形・ビルドと CDK のテンプレートが合成できるかを確かめる。
+# docs のサイト (docs-site/) も別の npm プロジェクトなので、ジョブを分けて、lint・整形・テスト・型・ビルドを確かめる
 on:
   pull_request:
     branches: [develop, master]
@@ -56,3 +57,34 @@ jobs:
       # AWS の認証なしで合成できる。SSM の値は CloudFormation のパラメータとして読み、合成時には引かない
       - run: npm run synth -- --quiet
         working-directory: infra
+
+  docs-site:
+    runs-on: ubuntu-latest
+
+    # 公開と同じ実行環境で確かめるため、共通イメージの上で動かす
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    # コンテナのジョブでは run の既定のシェルが sh になり、bash の構文が通らない
+    defaults:
+      run:
+        shell: bash
+        working-directory: docs-site
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npm run lint
+      - if: success() || failure()
+        run: npm run format:check
+      # カバレッジのしきい値 (jest.config.ts) を下回ると、ここで落ちる
+      - if: success() || failure()
+        run: npm run test:coverage
+      # VitePress の設定とテーマは単体テストを持たないので、型だけは確かめる
+      - if: success() || failure()
+        run: npx tsc -p .
+      # docs の書き方が VitePress で通ること (壊れたリンク、Vue と衝突する記法、配置に当たらない文書) を確かめる
+      - if: success() || failure()
+        run: npm run build
