@@ -6,3 +6,6 @@ storybook-static/
 
 # infra/ は別の npm プロジェクトで、整形の検査は infra 側の format:check が行う
 infra/
+
+# docs-site/ は別の npm プロジェクトで、整形の検査は docs-site 側の format:check が行う
+docs-site/

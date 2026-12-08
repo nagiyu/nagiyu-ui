@@ -59,6 +59,15 @@ develop に Storybook か infra の変更が入ると、`.github/workflows/deplo
 
 ロールができるまで CI は AWS に入れない。最初の 1 回だけ、人がロールのスタックを画面から作る。`infra/` で `npm ci` と `npm run synth` をして、できた `cdk.out/NagiyuUiGitHubActionsDev.template.json` を CloudFormation の画面からアップロードする。スタック名は `NagiyuUiGitHubActionsDev` にする。ロール名を固定しているので、作るときに、名前付きの IAM リソースを作ることの承認 (`CAPABILITY_NAMED_IAM`) を求められる。
 
+## docs のサイト
+
+`docs/` の文書を、VitePress のサイト (`docs-site/`) で、このリポジトリの GitHub Pages に公開する。公開先は `https://nagiyu.github.io/nagiyu-ui/`。
+
+- PR では、`.github/workflows/check.yml` の `docs-site` ジョブが、サイトの lint・整形・テスト・型・ビルドを確かめる。文書が `docs/layout.json` の配置に当たらないと、ビルドが落ちる。配置・相対リンク・出典は `.github/workflows/docs-sources.yml` が確かめる
+- `develop` への push で、`.github/workflows/docs-pages-deploy.yml` が公開する
+- `docs-site/` は、ルートとは別の npm プロジェクトである。サイトの依存を、配るパッケージの依存と lockfile に混ぜないためである
+- 手元で見るときは、`docs-site/` で `npm ci` と `npm run dev` を実行する
+
 ## ブランチとリリース
 
 - 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
