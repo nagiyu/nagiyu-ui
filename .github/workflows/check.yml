@@ -6,7 +6,7 @@ name: check
 # docs のサイト (docs-site/) も別の npm プロジェクトなので、ジョブを分けて、lint・整形・テスト・型・ビルドを確かめる
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop, master, 'integration/**']
 
 permissions:
   contents: read
