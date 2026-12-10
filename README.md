@@ -46,10 +46,33 @@ npm run check:package      # pack した tarball を、使う側と同じ形で�
 
 PR では `.github/workflows/check.yml` が同じ検査を流す。
 
+## infra
+
+`infra/` は、AWS CDK のアプリ。ルートとは別の npm プロジェクトで、`@nagiyu/ui` の tarball には入らない。
+
+- `NagiyuUiStorybookDev`: Storybook を S3 と CloudFront で `storybook.dev.nagiyu.com` に配信する。`npm run build-storybook` の出力 (`storybook-static/`) を載せる
+- `NagiyuUiGitHubActionsDev`: このリポジトリの GitHub Actions が dev の AWS に入るための IAM ロール (`nagiyu-ui-github-actions-dev` と `nagiyu-ui-github-actions-pr`)
+
+develop に Storybook か infra の変更が入ると、`.github/workflows/deploy-storybook.yml` が dev へデプロイする。手で起動して、差分を見るだけにもできる。
+
+詳しくは [`docs/storybook-hosting.md`](./docs/storybook-hosting.md) にある。
+
+ロールができるまで CI は AWS に入れない。最初の 1 回だけ、人がロールのスタックを画面から作る。`infra/` で `npm ci` と `npm run synth` をして、できた `cdk.out/NagiyuUiGitHubActionsDev.template.json` を CloudFormation の画面からアップロードする。スタック名は `NagiyuUiGitHubActionsDev` にする。ロール名を固定しているので、作るときに、名前付きの IAM リソースを作ることの承認 (`CAPABILITY_NAMED_IAM`) を求められる。
+
+## docs のサイト
+
+`docs/` の文書を、VitePress のサイト (`docs-site/`) で、このリポジトリの GitHub Pages に公開する。公開先は `https://nagiyu.github.io/nagiyu-ui/`。
+
+- PR では、`.github/workflows/check.yml` の `docs-site` ジョブが、サイトの lint・整形・テスト・型・ビルドを確かめる。文書が `docs/layout.json` の配置に当たらないと、ビルドが落ちる。配置・相対リンク・出典は `.github/workflows/docs-sources.yml` が確かめる
+- `develop` への push で、`.github/workflows/docs-pages-deploy.yml` が公開する
+- `docs-site/` は、ルートとは別の npm プロジェクトである。サイトの依存を、配るパッケージの依存と lockfile に混ぜないためである
+- 手元で見るときは、`docs-site/` で `npm ci` と `npm run dev` を実行する
+
 ## ブランチとリリース
 
-- 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
-- リリースするときは、`develop` から `release/vX.Y.Z` を切って `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`master` へ PR を出す
+- 既定のブランチは `develop`
+- 配るものを変える変更は、版の `integration/vX.Y.Z` へ PR で入れる。配るものを変えない変更 (docs など) は `develop` へ出す
+- リリースするときは、`integration/vX.Y.Z` で `package.json` の `version` を上げ (`npm version X.Y.Z --no-git-tag-version` で `package-lock.json` もそろう)、`develop`、`master` の順に PR を出す
 - `master` に入ると、その版が未公開なら npmjs.com へ publish される。公開済みなら何もしない
 - 依存には、ほかのパッケージの公開済みの版だけを使う
 - 考え方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と同じ

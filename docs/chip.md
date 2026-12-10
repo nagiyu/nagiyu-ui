@@ -2,6 +2,7 @@
 sources:
   - src/components/Chip/Chip.tsx
   - src/components/Chip/Chip.module.css
+sources_hash: 439431d0717a38f750ca74ca83ac31889e1c743599e4850695281fdf68971d6f
 ---
 
 # Chip

@@ -1,6 +1,7 @@
 ---
 sources:
   - src/components/layout/Footer.tsx
+sources_hash: 0d1b3cb8d1b91ecd837a83fdde8a545391e2557cf515d0a9a89ed29e52be628d
 ---
 
 # Footer
