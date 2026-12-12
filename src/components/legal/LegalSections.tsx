@@ -48,7 +48,8 @@ export default function LegalSections({ sections }: LegalSectionsProps) {
                 </Box>
               )}
               {content.link && (
-                <Typography variant="body2" sx={{ mt: 1 }}>
+                // URL は区切りの位置でしか折り返せず、狭い幅でページが横にはみ出すため、どこでも折り返せるようにする
+                <Typography variant="body2" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
                   <Link href={content.link} target="_blank" rel="noopener noreferrer">
                     {content.link}
                   </Link>
