@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { hasPermission } from '@nagiyu/common';
@@ -185,6 +186,7 @@ function NavigationMenuItem({
     return (
       <Button
         color="inherit"
+        component={NextLink}
         href={item.href}
         startIcon={item.icon}
         sx={{ mx: 0.5, ...(isCurrent && CURRENT_NAV_SX) }}
@@ -223,7 +225,7 @@ function NavigationMenuItem({
         {item.children.map((child) => (
           <MenuItem
             key={child.label}
-            component="a"
+            component={NextLink}
             href={child.href}
             onClick={() => setAnchorEl(null)}
             selected={child === current}
@@ -257,7 +259,7 @@ function NavigationDrawerItem({
     return (
       <ListItem disablePadding>
         <ListItemButton
-          component="a"
+          component={NextLink}
           href={item.href}
           onClick={onClose}
           selected={item === current}
@@ -285,7 +287,7 @@ function NavigationDrawerItem({
             <ListItem key={child.label} disablePadding>
               <ListItemButton
                 sx={{ pl: 4 }}
-                component="a"
+                component={NextLink}
                 href={child.href}
                 onClick={onClose}
                 selected={child === current}
@@ -442,7 +444,7 @@ export default function Header({
           {/* ロゴ/タイトル */}
           <Typography
             variant="h6"
-            component="a"
+            component={NextLink}
             href={href}
             sx={{
               textDecoration: 'none',
