@@ -4,7 +4,7 @@ sources:
   - src/components/feedback/NotFoundView.tsx
   - src/components/feedback/ErrorView.tsx
   - src/components/feedback/GlobalErrorView.tsx
-sources_hash: ce2fa1930962b3ac19e74c114461c16f82fc7d3b0af97f0dae6fd4432f401ee6
+sources_hash: 139f4a1739c751f1dcf8fb284baa7a574154b099333b9fe650b7284c90e0b3e0
 ---
 
 # エラー画面
@@ -51,7 +51,7 @@ export default function Error({ retry }: { retry: () => void }) {
 
 ### NotFoundView
 
-「トップページへ戻る」のボタンを 1 つ出す。遷移先は `homeHref`。リンクは素の `<a>` で描く (`next/link` に依存しないため)。
+「トップページへ戻る」のボタンを 1 つ出す。遷移先は `homeHref`。リンクは `next/link` で描く。押してもページ全体を読み込み直さないので、使う側のレイアウトの状態は残る。
 
 ### ErrorView
 

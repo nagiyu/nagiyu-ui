@@ -1,5 +1,6 @@
 'use client';
 
+import NextLink from 'next/link';
 import { Box, Container, Typography } from '@mui/material';
 
 import Button from '../Button';
@@ -38,7 +39,7 @@ export interface NotFoundViewProps {
  * ページが見つからない (404) ときの画面コンポーネント。
  *
  * 各サービスのレイアウトがすでに main ランドマークを持ち、この画面はその内側に描かれるため、
- * `role="main"` は付けない。トップへ戻る導線は libs/ui が next/link に依存しないよう素の `<a>` で描く。
+ * `role="main"` は付けない。トップへ戻る導線は、使う側のレイアウトを作り直さずに移れるよう next/link で描く。
  *
  * libs 内のため、パスエイリアス（@/）は使用せず相対 import のみを使用する。
  */
@@ -77,7 +78,7 @@ export default function NotFoundView({
           }}
         >
           <Button asChild variant="solid" color="primary">
-            <a href={homeHref}>{NOT_FOUND_VIEW_MESSAGES.HOME_BUTTON}</a>
+            <NextLink href={homeHref}>{NOT_FOUND_VIEW_MESSAGES.HOME_BUTTON}</NextLink>
           </Button>
         </Box>
       </Box>

@@ -2,7 +2,7 @@
 sources:
   - src/components/layout/Header.tsx
   - src/utils/navigation.ts
-sources_hash: e1f6c66093bdccf7d8102012fc655bbbf54a2a83b5b6a5b011bfce4b32b7c425
+sources_hash: c2ef4cab9432c012c2c3ee55801e87bc52207d3f79ce707b124a6e54d1d7f735
 ---
 
 # Header
@@ -52,6 +52,7 @@ sources_hash: e1f6c66093bdccf7d8102012fc655bbbf54a2a83b5b6a5b011bfce4b32b7c425
 - `md` (900 px) 以上は横並びのメニュー。それ未満はハンバーガーボタンで左からのドロワー (幅 250 px) を開く。表示する項目が 1 つもなければ、どちらも出さない
 - `children` を持つ項目 (空配列を含む) は、横並びではドロップダウン、ドロワーでは開閉する入れ子になる。`children` が未指定なら単純なリンク
 - ドロワーの中のリンクを押すと、ドロワーが閉じる
+- タイトルと項目のリンクは `next/link` で描く。押してもページ全体を読み込み直さないので、使う側のレイアウトの状態 (開いたダイアログなど) は移った先でも残る
 
 #### 権限による絞り込み
 
