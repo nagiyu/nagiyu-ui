@@ -73,6 +73,13 @@ describe('LegalSections', () => {
     expect(link).toHaveClass('color-primary');
   });
 
+  it('長い URL を折り返せるようにする', () => {
+    render(<LegalSections sections={sections} />);
+
+    const link = screen.getByRole('link', { name: 'https://example.com/policy' });
+    expect(link.parentElement).toHaveStyle({ overflowWrap: 'anywhere' });
+  });
+
   it('link が無い本文にはリンクを表示しない', () => {
     render(
       <LegalSections sections={[{ title: '単独', contents: [{ mainContent: '本文のみ' }] }]} />

@@ -9,7 +9,7 @@ sources:
   - src/data/termsOfServiceData.ts
   - src/data/privacyPolicyData.ts
   - src/types/legal.ts
-sources_hash: d80c6113618525601fdec24f79b16137517567a4e8552218c9c28eadb9b02f8c
+sources_hash: 758258b7023e2fed3206b71248e140ad4c09e8f271b8be43256a24ccae0e29a3
 ---
 
 # 法務の文書
@@ -54,7 +54,7 @@ sources_hash: d80c6113618525601fdec24f79b16137517567a4e8552218c9c28eadb9b02f8c
 - 条ごとに「第 n 条」の見出しとタイトルを出す。条番号は `sections` の並び順から採番する (データに番号を持たない)
 - `mainContent` は段落で、本文中の改行をそのまま改行として表示する
 - `subContents` は番号付きリストで、その下に `subItems` を入れ子の番号付きリストで出す
-- `link` があれば、段落の下に URL をリンクで出す。新しいタブで開く
+- `link` があれば、段落の下に URL をリンクで出す。新しいタブで開く。長い URL は折り返す
 
 ### CommercialTransactionsTable
 
