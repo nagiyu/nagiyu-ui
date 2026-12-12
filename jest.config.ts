@@ -3,7 +3,9 @@ import type { Config } from '@jest/types';
 const config: Config.InitialOptions = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
-  roots: ['<rootDir>/tests'],
+  // src を含めないと、どのテストからも import されないファイルがクロールされず、
+  // collectCoverageFrom に当たってもカバレッジに現れないため、閾値をすり抜ける。
+  roots: ['<rootDir>/src', '<rootDir>/tests'],
   testMatch: ['**/*.test.ts', '**/*.test.tsx'],
   // Transform JSX with ts-jest
   transform: {
@@ -26,7 +28,8 @@ const config: Config.InitialOptions = {
   },
   // Common coverage settings
   coverageDirectory: 'coverage',
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts'],
+  // Stories はカタログと目視のための資材で、パッケージにも入らないため計測から外す。
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts', '!src/**/*.stories.{ts,tsx}'],
   // 共通 UI ライブラリは品質要求が高いためデフォルト 80% より厳しめに設定する。
   // 最終目標は branches 85%・functions 90%・lines/statements 90%（spec）。
   // 現状は branches 84.5%・functions 85.1% のため、安全な閾値で段階的に
