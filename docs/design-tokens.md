@@ -5,7 +5,7 @@ sources:
   - src/styles/theme.ts
   - src/styles/base.css
   - package.json
-sources_hash: 74210d658d8ccc6830c40d79a8b8a246b37039832ed3b7f02c7276668fef4eda
+sources_hash: 47be2f81c7e45a8ca4e1f3eca3d5c9129863f7467740144c0edb4af4874d4696
 ---
 
 # デザイントークン
@@ -66,6 +66,7 @@ const style = { color: tokens.color.action.primary.default };
 ### テーマの切り替え
 
 - ライトが既定で、`:root` と `[data-theme='light']` に Semantic を定義する
+- ライトのアクション色の上に載せる文字色 (`-fg`) は white で、warning だけは gray-900 になる (neutral を除く)
 - ダークは `[data-theme='dark']` で、色に関わる Semantic (背景・文字・枠線・アクション) だけを上書きする。余白・文字・角丸・影・重なり・遷移はモードに依存せず、上書きしない
 - ダークのアクションは暗い背景で見えるよう、ライトより明るい Primitive に割り当てる。アクション色の上に載せる文字色 (`-fg`) は gray-900 になる (neutral を除く)
 - `<html data-theme="dark">` を付ける処理はこのライブラリにはない
@@ -95,6 +96,7 @@ palette は常にライトの値で、ダークテーマでは切り替わらな
 ## 理由
 
 - palette が CSS 変数ではなく具体値を持つ。MUI の内部の `alpha()` と `decomposeColor()` は `var(--...)` を色として解釈できないため、色には具体値が要る。サイズ・余白・角丸・影・遷移のような色以外の値は色の解析が走らないので、変数を直接参照できる
+- ライトの warning の `-fg` が gray-900 である。amber の背景に白い文字を載せると、コントラスト比が WCAG AA の通常の文字の基準 (4.5:1) に届かないため
 - 部品が Semantic だけを参照する。テーマの切り替えを Primitive の割り当ての上書きだけで済ませ、部品の側を変えずに済ませるため
 
 ## 手順

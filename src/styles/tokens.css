@@ -205,7 +205,8 @@
   --color-action-warning-hover: var(--primitive-amber-600);
   --color-action-warning-active: var(--primitive-amber-600);
   --color-action-warning-subtle: var(--primitive-amber-400);
-  --color-action-warning-fg: var(--primitive-white);
+  /* amber は明るく、白い文字では WCAG AA (4.5:1) に届かないので、暗い文字を載せる */
+  --color-action-warning-fg: var(--primitive-gray-900);
 
   /* Action: success */
   --color-action-success: var(--primitive-green-500);

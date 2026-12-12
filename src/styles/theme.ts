@@ -43,7 +43,7 @@ const theme = createTheme({
       main: '#ed6c02',
       light: '#ff9800',
       dark: '#e65100',
-      contrastText: '#ffffff',
+      contrastText: '#1b1b1b',
     },
     info: {
       main: '#0288d1',
