@@ -18,6 +18,7 @@ describe('theme', () => {
       expect(theme.palette.secondary.main).toBe('#424242');
       expect(theme.palette.error.main).toBe('#d32f2f');
       expect(theme.palette.warning.main).toBe('#ed6c02');
+      expect(theme.palette.warning.contrastText).toBe('#1b1b1b');
       expect(theme.palette.info.main).toBe('#0288d1');
       expect(theme.palette.success.main).toBe('#2e7d32');
     });
