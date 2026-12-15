@@ -2,7 +2,7 @@
 sources:
   - src/components/Link/Link.tsx
   - src/components/Link/Link.module.css
-sources_hash: 667233954f9551822c186a3e101b8494347596b7a48d776bdb9ed5761b54d39c
+sources_hash: c09e732f3a0a8a344ab356b5b4e1ad1ecb85b7f1e79162c3e051be56a82496d2
 ---
 
 # Link

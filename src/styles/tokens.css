@@ -57,6 +57,8 @@
   --primitive-amber-400: #ff9800;
   --primitive-amber-500: #ed6c02;
   --primitive-amber-600: #e65100;
+  --primitive-amber-700: #b34a00;
+  --primitive-amber-800: #8a3900;
 
   /* Cyan (info) */
   --primitive-cyan-50: #e1f5fe;
@@ -206,6 +208,9 @@
   --color-action-warning-active: var(--primitive-amber-600);
   --color-action-warning-subtle: var(--primitive-amber-400);
   --color-action-warning-fg: var(--primitive-white);
+  /* amber-500 / 600 は明るく、白い背景の上の文字では WCAG AA (4.5:1) に届かないので、文字には暗い amber を使う */
+  --color-action-warning-text: var(--primitive-amber-700);
+  --color-action-warning-text-hover: var(--primitive-amber-800);
 
   /* Action: success */
   --color-action-success: var(--primitive-green-500);
@@ -335,6 +340,8 @@
   --color-action-warning-active: var(--primitive-amber-300);
   --color-action-warning-subtle: var(--primitive-amber-500);
   --color-action-warning-fg: var(--primitive-gray-900);
+  --color-action-warning-text: var(--primitive-amber-400);
+  --color-action-warning-text-hover: var(--primitive-amber-300);
 
   /* Action: success */
   --color-action-success: var(--primitive-green-400);

@@ -114,8 +114,9 @@
   --btn-bg-active: var(--color-action-warning-active);
   --btn-fg: var(--color-action-warning-fg);
   --btn-border: var(--color-action-warning);
-  --btn-text: var(--btn-bg);
-  --btn-text-active: var(--btn-bg-active);
+  /* warning の --btn-bg は明るく、白い背景の上の文字では WCAG AA (4.5:1) に届かない */
+  --btn-text: var(--color-action-warning-text);
+  --btn-text-active: var(--color-action-warning-text-hover);
 }
 
 .color-neutral {
