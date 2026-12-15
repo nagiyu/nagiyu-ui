@@ -155,6 +155,8 @@ export default function Footer({
                 {' | '}
                 <Link
                   component="button"
+                  // button の type の既定は submit なので、form の中に置かれても送信しないよう明示する
+                  type="button"
                   color="inherit"
                   onClick={() => setPrivacyOpen(true)}
                   sx={{
@@ -170,6 +172,7 @@ export default function Footer({
                 {' | '}
                 <Link
                   component="button"
+                  type="button"
                   color="inherit"
                   onClick={() => setTermsOpen(true)}
                   sx={{

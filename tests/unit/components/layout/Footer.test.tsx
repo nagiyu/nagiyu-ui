@@ -48,6 +48,28 @@ describe('Footer', () => {
       expect(termsLink.tagName).toBe('BUTTON');
     });
 
+    it('法務のリンクのボタンは type="button" で描かれる', () => {
+      render(<Footer />);
+
+      expect(screen.getByText('プライバシーポリシー')).toHaveAttribute('type', 'button');
+      expect(screen.getByText('利用規約')).toHaveAttribute('type', 'button');
+    });
+
+    it('form の中に置いても、法務のリンクを押すとフォームを送信しない', async () => {
+      const user = userEvent.setup();
+      const handleSubmit = jest.fn((event: React.FormEvent) => event.preventDefault());
+      render(
+        <form onSubmit={handleSubmit}>
+          <Footer />
+        </form>
+      );
+
+      await user.click(screen.getByText('プライバシーポリシー'));
+      await user.click(screen.getByText('利用規約'));
+
+      expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
     it('ボタンのリンクが同じ行の文字と下端で揃う', () => {
       render(<Footer />);
 

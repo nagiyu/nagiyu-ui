@@ -1,7 +1,7 @@
 ---
 sources:
   - src/components/layout/Footer.tsx
-sources_hash: 0d1b3cb8d1b91ecd837a83fdde8a545391e2557cf515d0a9a89ed29e52be628d
+sources_hash: d46ada904e4a3d668f60421cf1ea514e7780d4b85a8c9ac41e6ac06052c6b1a2
 ---
 
 # Footer
@@ -40,6 +40,7 @@ sources_hash: 0d1b3cb8d1b91ecd837a83fdde8a545391e2557cf515d0a9a89ed29e52be628d
     | 3 | 特定商取引法に基づく表記 | `commercialTransactionsHref` | 指定先へ遷移する |
     | 4 | お問い合わせ | `contactHref` | 指定先へ遷移する |
 
+- 「プライバシーポリシー」「利用規約」は `type="button"` のボタンで描く。`form` の中に置いても、押してフォームを送信しない
 - `showLegalLinks` が偽のとき、ダイアログ本体も描かない。法務ページへのリンクを `links` に並べて、同じリンクが重複するのを避けたいときに使う
 - 2 つのダイアログは [法務の文書](./legal.md) の条文を表示する。`privacyContent` / `termsContent` を渡すと、その内容に差し替える
 - リンク集は、グループごとに小見出し (`title`) とリンクの縦並びを出し、グリッドに並べる。幅は `xs` で 2 列、`sm` で 3 列、`md` 以上で 4 列
