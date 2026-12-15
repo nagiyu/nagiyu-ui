@@ -119,7 +119,9 @@ export default function ErrorAlert({
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
-      sx={{ mb: 2 }}
+      // 空白の無い長い文言 (パスや URL など) を、横スクロールに隠さず折り返す。
+      // overflow-wrap は継承されるので、メッセージと詳細の Typography にも効く
+      sx={{ mb: 2, overflowWrap: 'anywhere' }}
     >
       {title && <AlertTitle>{title}</AlertTitle>}
       {hasDetails ? (

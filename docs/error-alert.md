@@ -1,7 +1,7 @@
 ---
 sources:
   - src/components/error/ErrorAlert.tsx
-sources_hash: 8daabbd5ea7a307c373a4f18e15a65440c3d6465e146a9d8ceea1cacb1d476aa
+sources_hash: 33784eb748d2071cd1cc9f9db2e6bb7e80ec3b5da434edc12828e3b8e6ed841f
 ---
 
 # ErrorAlert
@@ -39,5 +39,6 @@ sources_hash: 8daabbd5ea7a307c373a4f18e15a65440c3d6465e146a9d8ceea1cacb1d476aa
 
 - 詳細が空でなければ、メッセージの下に箇条書きで出す
 - 再試行のボタンは、`onRetry` があり、かつ再試行できるときだけ、アラートの下の中央に出す
+- 空白の無い長い文言 (パスや URL など) も、どこでも折り返して、アラートの幅に収める (`overflow-wrap: anywhere`)
 - `role="alert"` と `aria-live="assertive"` を付け、出た時点で読み上げさせる
-- 部品は `sx` を受け取らない。`Alert` には下の余白 (`sx={{ mb: 2 }}`) が当たっているので、配置と、それ以外の余白は呼び出し側の親要素で決める
+- 部品は `sx` を受け取らない。`Alert` には下の余白 (`mb: 2`) が当たっているので、配置と、それ以外の余白は呼び出し側の親要素で決める
