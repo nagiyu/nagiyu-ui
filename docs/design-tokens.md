@@ -5,7 +5,7 @@ sources:
   - src/styles/theme.ts
   - src/styles/base.css
   - package.json
-sources_hash: dad6fb80a28fdbd4c93554b1a829f7f82937575e8a53ec2a80c41871fea4b4cb
+sources_hash: b8ea2b5b9288429ada34fe1f793dbf212f04a8ba2afa7a4044402525b0280837
 ---
 
 # デザイントークン
@@ -61,6 +61,7 @@ const style = { color: tokens.color.action.primary.default };
 - Primitive の余白は 0 から 64 px まで (`--primitive-space-0` 〜 `--primitive-space-16`)。Semantic の余白はその一部を名前に割り当てる
 - Primitive の文字サイズは `2xl` (1.75rem)、`3xl` (2rem)、`4xl` (2.5rem) まであり、Semantic には `xl` までしかない
 - ブレークポイントは Primitive の CSS 変数 `--primitive-breakpoint-sm` / `md` / `lg` / `xl` (600 / 900 / 1200 / 1536 px) だけで、Semantic はない。TypeScript の `breakpoints` は `xs: 0` を加えた数値 (0 / 600 / 900 / 1200 / 1536) で、MUI のテーマに渡す
+- warning だけは、背景を塗らずに文字に使う色 `--color-action-warning-text` / `-text-hover` を持つ。Button の outline / ghost、Chip の outline、Link の warning は、これを文字色に使う。`tokens.color.action` には無く、CSS から参照する
 - `tokens.color.action` は neutral を持たない (primary / secondary / danger / warning / success / info の 6 色)。neutral の変数 (`--color-action-neutral-*`) は CSS から参照する
 
 ### テーマの切り替え
@@ -95,6 +96,7 @@ palette は常にライトの値で、ダークテーマでは切り替わらな
 ## 理由
 
 - palette が CSS 変数ではなく具体値を持つ。MUI の内部の `alpha()` と `decomposeColor()` は `var(--...)` を色として解釈できないため、色には具体値が要る。サイズ・余白・角丸・影・遷移のような色以外の値は色の解析が走らないので、変数を直接参照できる
+- ライトの warning が、文字用の色を背景の色と別に持つ。amber-500 / 600 を白い背景の上の文字に使うと、コントラスト比が WCAG AA の通常の文字の基準 (4.5:1) に届かないため。背景の色を暗くせず文字の色だけを分けるのは、solid の見た目を変えないため
 - 部品が Semantic だけを参照する。テーマの切り替えを Primitive の割り当ての上書きだけで済ませ、部品の側を変えずに済ませるため
 
 ## 手順

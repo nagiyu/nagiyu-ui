@@ -2,7 +2,7 @@
 sources:
   - src/components/Button/Button.tsx
   - src/components/Button/Button.module.css
-sources_hash: cb2f443a432d1d826ed1f265429a02e01dcfad83c1881e417a8b41cfc0491292
+sources_hash: a456cb6dfd8d9539baf9b8e004d684b4e8f233c9ace1a3087757ad262e54ad66
 ---
 
 # Button

@@ -59,11 +59,11 @@
 }
 
 .color-warning {
-  color: var(--color-action-warning);
+  color: var(--color-action-warning-text);
 }
 
 .color-warning:hover {
-  color: var(--color-action-warning-hover);
+  color: var(--color-action-warning-text-hover);
 }
 
 .color-neutral {
