@@ -72,6 +72,14 @@ export const WithDetails: Story = {
   },
 };
 
+export const LongUnbrokenText: Story = {
+  args: {
+    title: '変換に失敗しました',
+    message: `/tmp/jobs/${'x'.repeat(200)}/output.mp4`,
+    details: [`https://example.com/${'y'.repeat(200)}`],
+  },
+};
+
 export const WithClose: Story = {
   args: {
     message: '閉じるボタン付きのアラートです。',

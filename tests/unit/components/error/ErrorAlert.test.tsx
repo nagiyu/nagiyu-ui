@@ -117,6 +117,13 @@ describe('ErrorAlert', () => {
     });
   });
 
+  describe('折り返し', () => {
+    it('空白の無い長い文言を、横スクロールにせず折り返す', () => {
+      render(<ErrorAlert message={'x'.repeat(500)} />);
+      expect(screen.getByRole('alert')).toHaveStyle({ overflowWrap: 'anywhere' });
+    });
+  });
+
   describe('アクセシビリティ', () => {
     it('違反がない（jest-axe、message のみ）', async () => {
       const { container } = render(<ErrorAlert message="エラーが発生しました" title="エラー" />);
